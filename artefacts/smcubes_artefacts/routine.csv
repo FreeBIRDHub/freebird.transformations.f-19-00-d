@@ -1,0 +1,516 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_19.00.d,,GEN,FREEBIRD,R_F_19.00.d,R_F_19.00.d,Generating F_19.00.d - Information on forborne exposures (IV),"Update TableCube
+set
+INSTRMNT_TYP_PRDCT = INSTRMNT_TYP_PRDCT,
+NMNL_AMNT = NMNL_AMNT,
+FRBRNC_STTS = FRBRNC_STTS,
+PRFRMNG_STTS = PRFRMNG_STTS,
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP,
+PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR = PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR,
+DFLT_STTS = DFLT_STTS,
+IMPRMNT_STTS = IMPRMNT_STTS,
+NN_PRFRMNG_PRR_FRBRNC_INDCTR = NN_PRFRMNG_PRR_FRBRNC_INDCTR,
+GRNT_MXMM_AMNT_CNSDRD = GRNT_MXMM_AMNT_CNSDRD;",,2026-03-01,9999-12-31
+R_F_19.00.d_ALL,,GEN,FREEBIRD,R_F_19.00.d_ALL,R_F_19.00.d_ALL,Generating common rules for F_19.00.d - Information on forborne exposures (IV),"Select *
+where
+FNRP_RPRTNG_SCHM in 
+(
+FNRP_RPRTNG_SCHM_1, 
+FNRP_RPRTNG_SCHM_2, 
+FNRP_RPRTNG_SCHM_3
+);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0010,,GEN,FREEBIRD,R_F_19.00.d_C0010,R_F_19.00.d_C0010,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+FRBRNC_STTS= FRBRNC_STTS_1
+where
+NMNL_AMNT > 0
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0020,,GEN,FREEBIRD,R_F_19.00.d_C0020,R_F_19.00.d_C0020,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Performing exposures with forbearance measures,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_11,
+FRBRNC_STTS= FRBRNC_STTS_1
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_11
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0030,,GEN,FREEBIRD,R_F_19.00.d_C0030,R_F_19.00.d_C0030,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Performing exposures with forbearance measures: Instruments with modifications in their terms and conditions,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_11,
+FRBRNC_STTS = FRBRNC_STTS_1,
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_12
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_11
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+FRBRNC_MSR_TYP in (FRBRNC_MSR_TYP_7, FRBRNC_MSR_TYP_3, FRBRNC_MSR_TYP_6, FRBRNC_MSR_TYP_4, FRBRNC_MSR_TYP_1, FRBRNC_MSR_TYP_5, FRBRNC_MSR_TYP_11, FRBRNC_MSR_TYP_10);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0040,,GEN,FREEBIRD,R_F_19.00.d_C0040,R_F_19.00.d_C0040,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Performing exposures with forbearance measures: Refinancing,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_11,
+FRBRNC_STTS= FRBRNC_STTS_1,
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_8
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_11
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_8;",,2026-03-01,9999-12-31
+R_F_19.00.d_C0050,,GEN,FREEBIRD,R_F_19.00.d_C0050,R_F_19.00.d_C0050,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Performing exposures with forbearance measures: of which: Performing forborne exposures under probation reclassified from non-performing,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_11,
+FRBRNC_STTS = FRBRNC_STTS_1,
+PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR = PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR_1
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_11
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR = PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_19.00.d_C0060,,GEN,FREEBIRD,R_F_19.00.d_C0060,R_F_19.00.d_C0060,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0070,,GEN,FREEBIRD,R_F_19.00.d_C0070,R_F_19.00.d_C0070,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures: Instruments with modifications in their terms and conditions,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1,
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_12
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+FRBRNC_MSR_TYP in (FRBRNC_MSR_TYP_7, FRBRNC_MSR_TYP_3, FRBRNC_MSR_TYP_6, FRBRNC_MSR_TYP_4, FRBRNC_MSR_TYP_1, FRBRNC_MSR_TYP_5, FRBRNC_MSR_TYP_11, FRBRNC_MSR_TYP_10);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0080,,GEN,FREEBIRD,R_F_19.00.d_C0080,R_F_19.00.d_C0080,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures: Refinancing,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1,
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_8
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+FRBRNC_MSR_TYP = FRBRNC_MSR_TYP_8;",,2026-03-01,9999-12-31
+R_F_19.00.d_C0090,,GEN,FREEBIRD,R_F_19.00.d_C0090,R_F_19.00.d_C0090,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures: of which: Defaulted,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1,
+DFLT_STTS = CRDT_QLTY_6
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+DFLT_STTS_DRVD = CRDT_QLTY_6;",,2026-03-01,9999-12-31
+R_F_19.00.d_C0100,,GEN,FREEBIRD,R_F_19.00.d_C0100,R_F_19.00.d_C0100,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures: of which: Impaired,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1,
+IMPRMNT_STTS  = CRDT_QLTY_5
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+IMPRMNT_STTS in (CRDT_QLTY_25, CRDT_QLTY_26);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0110,,GEN,FREEBIRD,R_F_19.00.d_C0110,R_F_19.00.d_C0110,Generating F_19.00.d - Gross carrying amount / nominal amount of exposures with forbearance measures: Non-performing exposures with forbearance measures: of which: Forbearance of exposures non-performing prior to forbearance,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = CRDT_QLTY_1,
+FRBRNC_STTS = FRBRNC_STTS_1,
+NN_PRFRMNG_PRR_FRBRNC_INDCTR = NN_PRFRMNG_PRR_FRBRNC_INDCTR_1
+where
+NMNL_AMNT > 0
+and
+PRFRMNG_STTS = CRDT_QLTY_1
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3)
+and
+NN_PRFRMNG_PRR_FRBRNC_INDCTR = NN_PRFRMNG_PRR_FRBRNC_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_19.00.d_C0170,,GEN,FREEBIRD,R_F_19.00.d_C0170,R_F_19.00.d_C0170,Generating F_19.00.d - Maximum amount of the collateral or guarantee that can be considered: Collateral received and financial guarantees received: Collateral received on exposures with forbearance measures,"Update DataPointCube
+set
+GRNT_MXMM_AMNT_CNSDRD = GRNT_MXMM_AMNT_CNSDRD,
+FRBRNC_STTS = FRBRNC_STTS_1
+where
+PRTCTN_ALLCTD_VL > 0
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15 -- The condition refers to  to the exposure secured by the Collateral
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3) -- The condition refers to  to the exposure secured by the Collateral
+and
+(
+ (CLLTRL_TYP in 
+(
+TYP_PRTCTN_2, 
+TYP_PRTCTN_66, 
+TYP_PRTCTN_17, 
+TYP_PRTCTN_72, 
+TYP_PRTCTN_77,
+ TYP_PRTCTN_111, 
+TYP_PRTCTN_110, 
+TYP_PRTCTN_8, 
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108, 
+TYP_PRTCTN_12, 
+TYP_PRTCTN_3, 
+TYP_PRTCTN_13, 
+TYP_PRTCTN_89, 
+TYP_PRTCTN_84, 
+TYP_PRTCTN_85, 
+TYP_PRTCTN_86, 
+TYP_PRTCTN_83, 
+TYP_PRTCTN_81
+)
+ -- CLLTRL_TYP refers to the CLLTRL_ID that is linked to the pledged Loan and Advance ID in the table Instrument Collateral Assignment. The relevant  Loan and Advance ID are selected through the row conditions [e.g. the condition applies to those items where the CLLTRL_ID in CLLTRL_EIL matches the INSTRUMENT_ID (for the items selected through the Row conditions)  in INSTRMNT_CLLTRL_ASSGNMNT_EIL.
+ -- For Loans that are actually Non-negotiable Debt securities, CLLTRL_TYP refers to the CLLTRL_ID that is linked to the pledged Security ID in the table Long balance sheet recognised security position collateral received assignment  [e.g. the condition applies to those items where the CLLTRL_ID in CLLTRL_EIL matches the SCRTY_ID (for the items selected through the Row conditions)  in LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL. 
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1
+)
+or
+(INSTRMNT_CLLTRL_RCVD_INSTRMNT_ASSGNMNT_TYP = INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_TYP_2 -- This condition refers to cases where the collateral is an item belonging to the Istrument hierarchy. In such cases, the association between the loan and the collateral is stored in the ""Instrument Collateral Instrument Assignment"" cube, which contains the INSTRMNT_ID of the collateral instrument and its association with the INSTRMNT_ID of the covered instrument.
+and INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_1022, 
+TYP_INSTRMNT_1023, 
+TYP_INSTRMNT_140, 
+TYP_INSTRMNT_51, 
+TYP_INSTRMNT_511, 
+TYP_INSTRMNT_512, 
+TYP_INSTRMNT_522, 
+TYP_INSTRMNT_1202, 
+TYP_INSTRMNT_2
+) -- The condition refers to the INSTRMNT_ID of the instrument providing the collateral coverage
+);",,2026-03-01,9999-12-31
+R_F_19.00.d_C0175,,GEN,FREEBIRD,R_F_19.00.d_C0175,R_F_19.00.d_C0175,Generating F_19.00.d - Maximum amount of the collateral or guarantee that can be considered: Collateral received and financial guarantees received: Collateral received on exposures with forbearance measures: Of which: Collateral  received on non-performing exposures with forbearance measures,"Update DataPointCube
+set
+GRNT_MXMM_AMNT_CNSDRD = GRNT_MXMM_AMNT_CNSDRD,
+FRBRNC_STTS = FRBRNC_STTS_1,
+PRFRMNG_STTS = CRDT_QLTY_1
+where
+PRTCTN_ALLCTD_VL > 0
+and
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15 -- The condition refers to  to the exposure secured by the Collateral
+or RNGTTD_CRDT_FCLTY_TYP = RNGTTD_CRDT_FCLTY_TYP_3) -- The condition refers to  to the exposure secured by the Collateral
+and
+(
+(CLLTRL_TYP in 
+(
+TYP_PRTCTN_2, 
+TYP_PRTCTN_66, 
+TYP_PRTCTN_17, 
+TYP_PRTCTN_72, 
+TYP_PRTCTN_77,
+ TYP_PRTCTN_111, 
+TYP_PRTCTN_110, 
+TYP_PRTCTN_8, 
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108, 
+TYP_PRTCTN_12, 
+TYP_PRTCTN_3, 
+TYP_PRTCTN_13, 
+TYP_PRTCTN_89, 
+TYP_PRTCTN_84, 
+TYP_PRTCTN_85, 
+TYP_PRTCTN_86, 
+TYP_PRTCTN_83, 
+TYP_PRTCTN_81
+)
+-- CLLTRL_TYP refers to the CLLTRL_ID that is linked to the pledged Loan and Advance ID in the table Instrument Collateral Assignment. The relevant  Loan and Advance ID are selected through the row conditions [e.g. the condition applies to those items where the CLLTRL_ID in CLLTRL_EIL matches the INSTRUMENT_ID (for the items selected through the Row conditions)  in INSTRMNT_CLLTRL_ASSGNMNT_EIL.
+-- For Loans that are actually Non-negotiable Debt securities, CLLTRL_TYP refers to the CLLTRL_ID that is linked to the pledged Security ID in the table Long balance sheet recognised security position collateral received assignment  [e.g. the condition applies to those items where the CLLTRL_ID in CLLTRL_EIL matches the SCRTY_ID (for the items selected through the Row conditions)  in LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL.
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1
+and
+PRFRMNG_STTS = CRDT_QLTY_11 -- PRFRMNG_STTS refers to the exposure secured by the Collateral. Accordingly, the condition applies to those items where the INSTRUMENT_ID in INSTRMNT_RL_EIL or the CRDT_FCLTY_ID in  CRDT_FCLTY_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL.
+)
+or
+(INSTRMNT_CLLTRL_RCVD_INSTRMNT_ASSGNMNT_TYP = INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_TYP_2  -- This condition refers to cases where the collateral is an item belonging to the Istrument hierarchy. In such cases, the association between the loan and the collateral is stored in the ""Instrument Collateral Instrument Assignment"" cube, which contains the INSTRMNT_ID of the collateral instrument and its association with the INSTRMNT_ID of the covered instrument.
+and INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_1022, 
+TYP_INSTRMNT_1023, 
+TYP_INSTRMNT_140, 
+TYP_INSTRMNT_51, 
+TYP_INSTRMNT_511, 
+TYP_INSTRMNT_512, 
+TYP_INSTRMNT_522, 
+TYP_INSTRMNT_1202, 
+TYP_INSTRMNT_2
+) -- The condition refers to the INSTRMNT_ID of the instrument providing the collateral coverage
+and PRFRMNG_STTS = CRDT_QLTY_11) -- PRFRMNG_STTS refers to the exposure secured by the Instrument acting as a Collateral. Accordingly, the condition applies to those items where the INSTRUMENT_ID in INSTRMNT_RL_EIL or the CRDT_FCLTY_ID in  CRDT_FCLTY_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL.
+);",,2026-03-01,9999-12-31
+R_F_19.00.d_R0340,,GEN,FREEBIRD,R_F_19.00.d_R0340,R_F_19.00.d_R0340,Generating F_19.00.d - Loan commitments given,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+where
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20;",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.CRDT_FCLTY.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.CRDT_FCLTY.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__FRBRNC_MSR_TYP,,GEN,FREEBIRD,Populate Forbearance measure (FRBRNC_MSR_TYP) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,FRBRNC_MSR_TYP,Populate Forbearance measure (FRBRNC_MSR_TYP) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.FRBRNC_MSR_TYP""})
+	def FRBRNC_MSR_TYP(self):
+		return self.CRDT_FCLTY.FRBRNC_MSR_TYP
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR,,GEN,FREEBIRD,Populate Performing forborne exposure under probation reclassified from non-performing indicator (PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR,Populate Performing forborne exposure under probation reclassified from non-performing indicator (PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR""})
+	def PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR(self):
+		return self.CRDT_FCLTY.PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__DFLT_STTS,,GEN,FREEBIRD,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,DFLT_STTS,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.DFLT_STTS_DRVD""})
+	def DFLT_STTS(self):
+		return self.CRDT_FCLTY.DFLT_STTS_DRVD
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__IMPRMNT_STTS,,GEN,FREEBIRD,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,IMPRMNT_STTS,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.IMPRMNT_STTS""})
+	def IMPRMNT_STTS(self):
+		return self.CRDT_FCLTY.IMPRMNT_STTS
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__NN_PRFRMNG_PRR_FRBRNC_INDCTR,,GEN,FREEBIRD,Populate Non-performing prior to forbearance indicator (NN_PRFRMNG_PRR_FRBRNC_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,NN_PRFRMNG_PRR_FRBRNC_INDCTR,Populate Non-performing prior to forbearance indicator (NN_PRFRMNG_PRR_FRBRNC_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.NN_PRFRMNG_PRR_FRBRNC_INDCTR""})
+	def NN_PRFRMNG_PRR_FRBRNC_INDCTR(self):
+		return self.CRDT_FCLTY.NN_PRFRMNG_PRR_FRBRNC_INDCTR
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY__FRBRNC_STTS,,GEN,FREEBIRD,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,FRBRNC_STTS,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.RNGTTD_CRDT_FCLTY_TYP""})
+	def FRBRNC_STTS(self):
+		return {'3': '1'}.get(self.CRDT_FCLTY.RNGTTD_CRDT_FCLTY_TYP)
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.CRDT_FCLTY.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__FRBRNC_MSR_TYP,,GEN,FREEBIRD,Populate Forbearance measure (FRBRNC_MSR_TYP) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,FRBRNC_MSR_TYP,Populate Forbearance measure (FRBRNC_MSR_TYP) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.FRBRNC_MSR_TYP""})
+	def FRBRNC_MSR_TYP(self):
+		return self.CRDT_FCLTY.FRBRNC_MSR_TYP
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR,,GEN,FREEBIRD,Populate Performing forborne exposure under probation reclassified from non-performing indicator (PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR,Populate Performing forborne exposure under probation reclassified from non-performing indicator (PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR""})
+	def PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR(self):
+		return self.CRDT_FCLTY.PRFRMNG_FRBRN_EXPSR_UNDR_PRBTN_RCLSSFD_NN_PRFRMNG_INDCTR
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__DFLT_STTS,,GEN,FREEBIRD,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,DFLT_STTS,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.DFLT_STTS_DRVD""})
+	def DFLT_STTS(self):
+		return self.CRDT_FCLTY.DFLT_STTS_DRVD
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__IMPRMNT_STTS,,GEN,FREEBIRD,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,IMPRMNT_STTS,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.IMPRMNT_STTS""})
+	def IMPRMNT_STTS(self):
+		return self.CRDT_FCLTY.IMPRMNT_STTS
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__NN_PRFRMNG_PRR_FRBRNC_INDCTR,,GEN,FREEBIRD,Populate Non-performing prior to forbearance indicator (NN_PRFRMNG_PRR_FRBRNC_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,NN_PRFRMNG_PRR_FRBRNC_INDCTR,Populate Non-performing prior to forbearance indicator (NN_PRFRMNG_PRR_FRBRNC_INDCTR) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.NN_PRFRMNG_PRR_FRBRNC_INDCTR""})
+	def NN_PRFRMNG_PRR_FRBRNC_INDCTR(self):
+		return self.CRDT_FCLTY.NN_PRFRMNG_PRR_FRBRNC_INDCTR
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT__FRBRNC_STTS,,GEN,FREEBIRD,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,FRBRNC_STTS,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT slice in report F 19.00.d,"	@lineage(dependencies={""CRDT_FCLTY.RNGTTD_CRDT_FCLTY_TYP""})
+	def FRBRNC_STTS(self):
+		return {'3': '1'}.get(self.CRDT_FCLTY.RNGTTD_CRDT_FCLTY_TYP)
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_19.00.d_OL__TYP_INSTRMNT_910_INSTRMNT__FRBRNC_STTS,,GEN,FREEBIRD,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,FRBRNC_STTS,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 19.00.d,"	@lineage(dependencies={""INSTRMNT_RL.FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS""})
+	def FRBRNC_STTS(self):
+		return {'15': '1'}.get(self.INSTRMNT_RL.FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS)
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0010 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0010 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0020 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0020 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0030_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0030 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0030 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0040_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0040 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0040 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0050_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0050 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0050 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0060 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0060 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0070_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0070 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0070 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0080_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0080 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0080 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0090_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0090 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0090 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0100_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0100 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0100 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0110 (F 19.00.d)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0110 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0170_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0340, column 0170 (F 19.00.d)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0340, column 0170 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_19.00.d_R0340_C0175_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0340, column 0175 (F 19.00.d)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0340, column 0175 (F 19.00.d)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_19_00_d_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
